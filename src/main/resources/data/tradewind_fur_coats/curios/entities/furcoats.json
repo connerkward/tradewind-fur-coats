@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "player",
+    "minecraft:armor_stand",
+    "minecraft:zombified_piglin",
+    "minecraft:piglin",
+    "minecraft:zombie"
+  ],
+  "slots": [
+    "body",
+    "back"
+  ]
+}

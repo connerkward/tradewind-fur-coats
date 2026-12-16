@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FLF",
+    "FFF",
+    "F F"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:furs/wolf"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "tradewind_fur_coats:wolf_pelt_cloak",
+    "count": 1
+  }
+}

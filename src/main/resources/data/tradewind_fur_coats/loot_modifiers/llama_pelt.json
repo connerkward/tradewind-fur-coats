@@ -1,0 +1,9 @@
+{
+  "type": "tradewind_fur_coats:pelt_drop",
+  "conditions": [],
+  "entities": [
+    "minecraft:llama",
+    "minecraft:trader_llama"
+  ],
+  "pelt": "tradewind_fur_coats:llama_pelt"
+}

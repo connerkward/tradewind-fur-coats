@@ -1,0 +1,10 @@
+{
+  "type": "tradewind_fur_coats:pelt_drop",
+  "conditions": [],
+  "entities": [
+    "alexsmobs:bison",
+    "alexsmobs:tusklin",
+    "naturalist:mammoth"
+  ],
+  "pelt": "tradewind_fur_coats:bison_pelt"
+}

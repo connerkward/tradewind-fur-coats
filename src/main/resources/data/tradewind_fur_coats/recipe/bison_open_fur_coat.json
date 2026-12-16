@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "F F",
+    "FFF",
+    "FLF"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:furs/bison"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "tradewind_fur_coats:bison_open_fur_coat",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "tradewind_fur_coats:pelt_drop",
+  "conditions": [],
+  "entities": [
+    "minecraft:polar_bear"
+  ],
+  "pelt": "tradewind_fur_coats:polar_bear_pelt"
+}

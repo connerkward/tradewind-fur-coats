@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tradewind_fur_coats:item/donkey_fur_vest"
+  }
+}

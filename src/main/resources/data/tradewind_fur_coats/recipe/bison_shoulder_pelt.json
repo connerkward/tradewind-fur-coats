@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FFF",
+    " L "
+  ],
+  "key": {
+    "F": {
+      "tag": "c:furs/bison"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "tradewind_fur_coats:bison_shoulder_pelt",
+    "count": 1
+  }
+}

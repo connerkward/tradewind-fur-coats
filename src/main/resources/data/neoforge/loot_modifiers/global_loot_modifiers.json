@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "entries": [
+    "tradewind_fur_coats:fox_pelt",
+    "tradewind_fur_coats:fox_pelt_mods",
+    "tradewind_fur_coats:snow_fox_pelt",
+    "tradewind_fur_coats:ocelot_pelt",
+    "tradewind_fur_coats:ocelot_pelt_mods",
+    "tradewind_fur_coats:polar_bear_pelt",
+    "tradewind_fur_coats:panda_pelt",
+    "tradewind_fur_coats:llama_pelt",
+    "tradewind_fur_coats:horse_pelt",
+    "tradewind_fur_coats:horse_pelt_mods",
+    "tradewind_fur_coats:donkey_pelt",
+    "tradewind_fur_coats:camel_pelt",
+    "tradewind_fur_coats:bear_pelt",
+    "tradewind_fur_coats:wolf_pelt",
+    "tradewind_fur_coats:deer_pelt",
+    "tradewind_fur_coats:bison_pelt",
+    "tradewind_fur_coats:big_cat_pelt"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "tradewind_fur_coats:pelt_drop",
+  "conditions": [],
+  "entities": [
+    "alexsmobs:grizzly_bear",
+    "naturalist:bear",
+    "naturalist:black_bear"
+  ],
+  "pelt": "tradewind_fur_coats:bear_pelt"
+}

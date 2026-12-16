@@ -1,0 +1,9 @@
+{
+  "type": "tradewind_fur_coats:pelt_drop",
+  "conditions": [],
+  "entities": [
+    "minecraft:fox"
+  ],
+  "pelt": "tradewind_fur_coats:snow_fox_pelt",
+  "variant": "snow"
+}

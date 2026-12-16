@@ -1,0 +1,10 @@
+{
+  "type": "tradewind_fur_coats:pelt_drop",
+  "conditions": [],
+  "entities": [
+    "alexsmobs:tiger",
+    "naturalist:tiger",
+    "naturalist:lion"
+  ],
+  "pelt": "tradewind_fur_coats:big_cat_pelt"
+}

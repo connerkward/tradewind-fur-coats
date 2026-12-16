@@ -1,0 +1,57 @@
+{
+  "mod_id": "tradewind_fur_coats",
+  "display_name": "Fur Coats for Cold Sweat",
+  "slug": "fur-coats-for-cold-sweat",
+  "summary": "Fur coats worn in the Curios body slot over your armour. They add Cold Sweat insulation and show on your character.",
+  "license_id": "MIT",
+  "version_from": "build.gradle",
+  "jar": "build/libs/fur-coats-1.21.1-neoforge-{version}.jar",
+  "client_side": "required",
+  "server_side": "required",
+  "modrinth_categories": [
+    "equipment"
+  ],
+  "curseforge_categories": [],
+  "dependencies": [
+    {
+      "name": "Curios API",
+      "modrinth": "curios",
+      "curseforge": "curios",
+      "type": "required"
+    },
+    {
+      "name": "Cold Sweat",
+      "modrinth": "cold-sweat",
+      "curseforge": "cold-sweat",
+      "type": "optional"
+    },
+    {
+      "name": "Tradewind Currency",
+      "modrinth": "tradewind-currency",
+      "curseforge": "tradewind-currency",
+      "type": "optional"
+    }
+  ],
+  "links": {
+    "source": "https://github.com/connerkward/tradewind-fur-coats",
+    "issues": "https://github.com/connerkward/tradewind-fur-coats/issues"
+  },
+  "listing": {
+    "modrinth": "publish/MODRINTH.md",
+    "curseforge": "publish/CURSEFORGE.md",
+    "changelog": "publish/CHANGELOG.md",
+    "icon": "publish/icon.png",
+    "banner": "publish/banner.png"
+  },
+  "gallery": [],
+  "export": {
+    "exclude": [
+      "build/**",
+      "run/**",
+      ".gradle/**",
+      "libs/**",
+      "publish/RELEASE.md"
+    ],
+    "jar_exclude": []
+  }
+}

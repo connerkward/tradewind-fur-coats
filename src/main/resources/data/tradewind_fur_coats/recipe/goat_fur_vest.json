@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "F F",
+    "FLF"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:furs/goat"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "tradewind_fur_coats:goat_fur_vest",
+    "count": 1
+  }
+}

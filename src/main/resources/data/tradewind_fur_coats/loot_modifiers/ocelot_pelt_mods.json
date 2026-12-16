@@ -1,0 +1,8 @@
+{
+  "type": "tradewind_fur_coats:pelt_drop",
+  "conditions": [],
+  "entities": [
+    "alexsmobs:snow_leopard"
+  ],
+  "pelt": "tradewind_fur_coats:ocelot_pelt"
+}

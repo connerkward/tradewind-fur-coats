@@ -1,0 +1,8 @@
+{
+  "type": "tradewind_fur_coats:pelt_drop",
+  "conditions": [],
+  "entities": [
+    "minecraft:camel"
+  ],
+  "pelt": "tradewind_fur_coats:camel_pelt"
+}

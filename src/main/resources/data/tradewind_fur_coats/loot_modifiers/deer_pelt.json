@@ -1,0 +1,10 @@
+{
+  "type": "tradewind_fur_coats:pelt_drop",
+  "conditions": [],
+  "entities": [
+    "naturalist:deer",
+    "alexsmobs:moose",
+    "alexsmobs:gazelle"
+  ],
+  "pelt": "tradewind_fur_coats:deer_pelt"
+}

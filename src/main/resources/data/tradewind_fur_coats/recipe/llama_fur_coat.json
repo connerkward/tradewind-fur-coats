@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FWF",
+    "FFF",
+    "FLF"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:furs/llama"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "result": {
+    "id": "tradewind_fur_coats:llama_fur_coat",
+    "count": 1
+  }
+}

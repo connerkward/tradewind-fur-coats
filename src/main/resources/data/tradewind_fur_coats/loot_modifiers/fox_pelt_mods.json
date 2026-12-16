@@ -1,0 +1,10 @@
+{
+  "type": "tradewind_fur_coats:pelt_drop",
+  "conditions": [],
+  "entities": [
+    "alexsmobs:raccoon",
+    "alexsmobs:maned_wolf",
+    "crittersandcompanions:red_panda"
+  ],
+  "pelt": "tradewind_fur_coats:fox_pelt"
+}

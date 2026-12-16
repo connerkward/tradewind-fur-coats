@@ -1,0 +1,15 @@
+{
+  "required_mods": [
+    "cold_sweat"
+  ],
+  "type": "curio",
+  "item": {
+    "items": [
+      "tradewind_fur_coats:ocelot_open_fur_coat"
+    ]
+  },
+  "insulation": {
+    "cold": 2,
+    "heat": 3
+  }
+}

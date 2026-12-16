@@ -1,0 +1,15 @@
+{
+  "required_mods": [
+    "cold_sweat"
+  ],
+  "type": "curio",
+  "item": {
+    "items": [
+      "tradewind_fur_coats:bear_fur_coat"
+    ]
+  },
+  "insulation": {
+    "cold": 14,
+    "heat": 0
+  }
+}

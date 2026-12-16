@@ -1,0 +1,9 @@
+{
+  "type": "tradewind_fur_coats:pelt_drop",
+  "conditions": [],
+  "entities": [
+    "minecraft:donkey",
+    "minecraft:mule"
+  ],
+  "pelt": "tradewind_fur_coats:donkey_pelt"
+}
