@@ -2,7 +2,8 @@
   "mod_id": "tradewind_fur_coats",
   "display_name": "Fur Coats for Cold Sweat",
   "slug": "fur-coats-for-cold-sweat",
-  "summary": "Fur coats worn in the Curios body slot over your armour. They add Cold Sweat insulation and show on your character.",
+  "summary": "Wrap up for the cold: fur coats worn over your armour in the body slot, in many furs and trims. With Cold Sweat they insulate against the cold.",
+  "tagline": "Warm fur coats you wear over your armour",
   "license_id": "MIT",
   "version_from": "build.gradle",
   "jar": "build/libs/fur-coats-1.21.1-neoforge-{version}.jar",
@@ -24,12 +25,6 @@
       "modrinth": "cold-sweat",
       "curseforge": "cold-sweat",
       "type": "optional"
-    },
-    {
-      "name": "Tradewind Currency",
-      "modrinth": "tradewind-currency",
-      "curseforge": "tradewind-currency",
-      "type": "optional"
     }
   ],
   "links": {
@@ -43,7 +38,23 @@
     "icon": "publish/icon.png",
     "banner": "publish/banner.png"
   },
-  "gallery": [],
+  "gallery": [
+    {
+      "file": "fur-coats-01-every-coat-lineup.png",
+      "title": "Every coat in the range",
+      "description": "One fur coat for every animal, lined up on armour stands: bear, big cat, bison, camel, deer, fox, wolf and more."
+    },
+    {
+      "file": "fur-coats-02-worn-in-the-snow.png",
+      "title": "Worn in the snow",
+      "description": "A bear fur coat with a bison pelt, out in the snow beside two more outfits."
+    },
+    {
+      "file": "fur-coats-03-detail-wolf-coat-snow-fox-pelt.png",
+      "title": "Close up",
+      "description": "A wolf fur coat with a snow fox shoulder pelt."
+    }
+  ],
   "export": {
     "exclude": [
       "build/**",
@@ -53,5 +64,9 @@
       "publish/RELEASE.md"
     ],
     "jar_exclude": []
+  },
+  "curseforge": {
+    "project_id": 1878879,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/fur-coats-for-cold-sweat"
   }
 }

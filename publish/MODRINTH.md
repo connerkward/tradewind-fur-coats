@@ -14,26 +14,27 @@ Field values for the project and version forms (the upload script reads `publish
 ## Dependencies
 - Curios API (required)
 - Cold Sweat (optional)
-- Tradewind Currency (optional)
 
 ## Description (markdown body)
 
 Wrap up over your armour.
 
-**Fur Coats for Cold Sweat** gives you a warm coat that goes over your armour instead of replacing it. It sits in the Curios body slot, draws over your armour on your character, and keeps the cold out when Cold Sweat is installed.
+**Fur Coats for Cold Sweat** adds warm coats you wear over your armour rather than instead of it. They show on your character, so the traveller coming up the snowy road looks the part. With Cold Sweat installed, they keep the cold out.
 
-## Features
-- **Over your armour.** Worn in the Curios body slot, so you keep every armour point.
-- **Cold Sweat insulation.** With Cold Sweat installed each coat insulates against the cold.
-- **Many looks.** A large range of furs and trims, each with its own recipe.
-- **No armour points.** It is clothing, not protection.
+<!-- gallery -->
+
+## What it adds
+- **Worn over your armour.** The coat has its own slot, so you keep every armour point.
+- **Warmth that counts.** With Cold Sweat, each coat insulates against the cold.
+- **Many looks.** A large range of furs and trims, each crafted from its own recipe.
+- **Clothing, not protection.** The coats give no armour points of their own.
+
+## Getting started
+Craft a coat from the recipe book and put it in the body slot Curios adds. Without Cold Sweat the coats are purely for looks.
+
+## Works with
+- **Cold Sweat:** optional, and it is what makes the coats insulate.
+- **Curios API:** gives the coat its own slot.
 
 ## Requirements
-- Minecraft 1.21.1, NeoForge
-- [Curios API](https://modrinth.com/mod/curios)
-- Optional: [Cold Sweat](https://modrinth.com/mod/cold-sweat) for the insulation
-- Install on both client and server.
-
-## Good to know
-- Without Cold Sweat the coats are cosmetic.
-- Textures are original to this mod.
+Minecraft 1.21.1 and NeoForge, plus [Curios API](https://modrinth.com/mod/curios). Install on both the client and the server.

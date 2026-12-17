@@ -202,6 +202,12 @@ public final class FurCoatsClient {
         void draw(HumanoidModel<LivingEntity> parentModel, LivingEntity living, PoseStack pose, MultiBufferSource buffers, int light) {
             if (model == null) model = new HumanoidModel<>(Minecraft.getInstance().getEntityModels().bakeLayer(layer));
             parentModel.copyPropertiesTo(model);
+            model.head.copyFrom(parentModel.head);
+            model.body.copyFrom(parentModel.body);
+            model.leftArm.copyFrom(parentModel.leftArm);
+            model.rightArm.copyFrom(parentModel.rightArm);
+            model.leftLeg.copyFrom(parentModel.leftLeg);
+            model.rightLeg.copyFrom(parentModel.rightLeg);
             hideCollar(living);
             VertexConsumer vc = buffers.getBuffer(RenderType.armorCutoutNoCull(texture));
             model.renderToBuffer(pose, vc, light, OverlayTexture.NO_OVERLAY, -1);
