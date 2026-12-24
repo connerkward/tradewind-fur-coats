@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.149'
 }
 
-version = '0.5.1'
+version = '0.5.3'
 group = 'io.github.connerkward.furcoats'
 base { archivesName = 'fur-coats-1.21.1-neoforge' }
 
@@ -14,12 +14,21 @@ neoForge {
     mods { furcoats { sourceSet sourceSets.main } }
 }
 
+// Tradewind Lib: the jar built next to this folder, of the version its gradle.properties names; without that folder the one in libs/.
+def libDir = new File(projectDir.parentFile, 'tradewind-lib')
+def libProps = new File(libDir, 'gradle.properties')
+def libJar = libProps.exists()
+        ? new File(libDir, 'build/libs/tradewind-lib-neoforge-1.21.1-' + (libProps.text =~ /(?m)^mod_version=(\S+)/)[0][1] + '.jar')
+        : fileTree(dir: 'libs', include: 'tradewind-lib-neoforge-*.jar').files.max { it.name }
+if (libJar == null || !libJar.exists()) throw new GradleException("Tradewind Lib jar missing (${libJar ?: 'libs/tradewind-lib-neoforge-1.21.1-<version>.jar'}): build tradewind-lib first, or put its release jar in libs/")
+
 dependencies {
     // Curios API: compile-time only, copied from the live server's mods/ into libs/ (git-ignored); the mod needs Curios at runtime.
     compileOnly files('libs/curios-neoforge-9.6.1+1.21.1.jar')
-    // Tradewind Currency (the currency seam): compile-time only, copied from the server's mods/ into libs/ (git-ignored).
-    compileOnly files('libs/tradewind-currency-neoforge-1.21.1-0.1.0.jar')
+    // Tradewind Currency (part of Tradewind Lib) is optional at runtime: only MoneyCurrency touches it.
+    compileOnly files(libJar)
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testImplementation 'com.google.code.gson:gson:2.10.1'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
 }
 

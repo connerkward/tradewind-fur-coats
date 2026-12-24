@@ -117,9 +117,6 @@ public final class FurCoatsClient {
         }
     }
 
-    /** Index of the vest's collar roll in garments.json (MM-248): its own part so it can be hidden under a back-slot pelt. */
-    private static final int VEST_COLLAR_BOX = 1;
-
     /** True when the Curios back slot (or, for mobs, the synced back stack) holds a shoulder pelt or pelt cloak. */
     static boolean backHasPelt(LivingEntity living) {
         ItemStack back = ItemStack.EMPTY;
@@ -136,10 +133,10 @@ public final class FurCoatsClient {
     static LayerDefinition createLayer(String kind, JsonArray boxes) {
         MeshDefinition mesh = HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F);
         PartDefinition root = mesh.getRoot();
-        CubeListBuilder body = CubeListBuilder.create(), collar = CubeListBuilder.create(), right = CubeListBuilder.create(), left = CubeListBuilder.create();
-        int idx = -1;
+        CubeListBuilder body = CubeListBuilder.create(), right = CubeListBuilder.create(), left = CubeListBuilder.create();
+        // the same garment cut to lie under a shoulder pelt or pelt cloak (MM-248, MM-264); see UnderPelt
+        CubeListBuilder bodyUnder = CubeListBuilder.create(), rightUnder = CubeListBuilder.create(), leftUnder = CubeListBuilder.create();
         for (JsonElement el : boxes) {
-            idx++;
             JsonArray b = el.getAsJsonArray();
             float w = b.get(0).getAsFloat(), h = b.get(1).getAsFloat(), d = b.get(2).getAsFloat();
             int u = b.get(3).getAsInt(), v = b.get(4).getAsInt();
@@ -151,28 +148,37 @@ public final class FurCoatsClient {
                     ? new CubeDeformation(inf.getAsJsonArray().get(0).getAsFloat(), inf.getAsJsonArray().get(1).getAsFloat(),
                             inf.getAsJsonArray().get(2).getAsFloat())
                     : new CubeDeformation(inf.getAsFloat());
-            CubeListBuilder target = kind.equals("vest") && idx == VEST_COLLAR_BOX ? collar : px < -1 ? right : px > 1 ? left : body;
-            target.texOffs(u, v).mirror(mirror).addBox(bx, by, bz, w, h, d, def);
+            (px < -1 ? right : px > 1 ? left : body).texOffs(u, v).mirror(mirror).addBox(bx, by, bz, w, h, d, def);
+            float infY = inf.isJsonArray() ? inf.getAsJsonArray().get(1).getAsFloat() : inf.getAsFloat();
+            int cut = UnderPelt.cut(px < -1 || px > 1, by + b.get(9).getAsFloat(), h, infY);
+            if (cut >= 0 && cut < h) (px < -1 ? rightUnder : px > 1 ? leftUnder : bodyUnder)
+                    .texOffs(u, v + cut).mirror(mirror).addBox(bx, by + cut, bz, w, h - cut, d, def);
         }
         root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO);
         root.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
-        PartDefinition bodyPart = root.addOrReplaceChild("body", body, PartPose.ZERO);
-        if (kind.equals("vest")) bodyPart.addOrReplaceChild("collar", collar, PartPose.ZERO);
-        root.addOrReplaceChild("right_arm", right, PartPose.offset(-5.0F, 2.0F, 0.0F));
-        root.addOrReplaceChild("left_arm", left, PartPose.offset(5.0F, 2.0F, 0.0F));
+        twoWays(root.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.ZERO), body, bodyUnder);
+        twoWays(root.addOrReplaceChild("right_arm", CubeListBuilder.create(), PartPose.offset(-5.0F, 2.0F, 0.0F)), right, rightUnder);
+        twoWays(root.addOrReplaceChild("left_arm", CubeListBuilder.create(), PartPose.offset(5.0F, 2.0F, 0.0F)), left, leftUnder);
         root.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.offset(-1.9F, 12.0F, 0.0F));
         root.addOrReplaceChild("left_leg", CubeListBuilder.create(), PartPose.offset(1.9F, 12.0F, 0.0F));
         return LayerDefinition.create(mesh, 64, 64);
     }
 
+    private static void twoWays(PartDefinition part, CubeListBuilder full, CubeListBuilder under) {
+        part.addOrReplaceChild("full", full, PartPose.ZERO);
+        part.addOrReplaceChild("under", under, PartPose.ZERO);
+    }
+
     private static final class GarmentRenderer implements ICurioRenderer {
         private final ModelLayerLocation layer;
         private final ResourceLocation texture;
+        private final boolean pelt;
         private HumanoidModel<LivingEntity> model;
 
         GarmentRenderer(ModelLayerLocation layer, ResourceLocation texture) {
             this.layer = layer;
             this.texture = texture;
+            this.pelt = layer.getModel().getPath().equals("shoulder_pelt") || layer.getModel().getPath().equals("pelt_cloak");
         }
 
         @Override
@@ -186,16 +192,20 @@ public final class FurCoatsClient {
                 HumanoidModel<LivingEntity> src = (HumanoidModel<LivingEntity>) hm;
                 src.copyPropertiesTo(model);
             }
-            hideCollar(living);
+            fitUnderPelt(living);
             model.setupAnim(living, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
             ICurioRenderer.followBodyRotations(living, model);
             VertexConsumer vc = buffers.getBuffer(RenderType.armorCutoutNoCull(texture));
             model.renderToBuffer(pose, vc, light, OverlayTexture.NO_OVERLAY, -1);
         }
 
-        /** MM-248: the vest's collar roll pokes above a shoulder pelt/cloak, so hide it while one is worn in the back slot. */
-        private void hideCollar(LivingEntity living) {
-            if (model.body.hasChild("collar")) model.body.getChild("collar").visible = !backHasPelt(living);
+        /** MM-248, MM-264: under a shoulder pelt or cloak draw the coat or vest cut to fit, so nothing of it stands above the fur. */
+        private void fitUnderPelt(LivingEntity living) {
+            boolean under = !pelt && backHasPelt(living);
+            for (net.minecraft.client.model.geom.ModelPart p : new net.minecraft.client.model.geom.ModelPart[] {model.body, model.rightArm, model.leftArm}) {
+                p.getChild("full").visible = !under;
+                p.getChild("under").visible = under;
+            }
         }
 
         /** Mob/armour-stand path: copy the parent's pose (incl. armour-stand poses), no curio follow-rotations. */
@@ -208,7 +218,7 @@ public final class FurCoatsClient {
             model.rightArm.copyFrom(parentModel.rightArm);
             model.leftLeg.copyFrom(parentModel.leftLeg);
             model.rightLeg.copyFrom(parentModel.rightLeg);
-            hideCollar(living);
+            fitUnderPelt(living);
             VertexConsumer vc = buffers.getBuffer(RenderType.armorCutoutNoCull(texture));
             model.renderToBuffer(pose, vc, light, OverlayTexture.NO_OVERLAY, -1);
         }
