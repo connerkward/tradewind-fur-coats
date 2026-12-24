@@ -12,7 +12,9 @@
   "modrinth_categories": [
     "equipment"
   ],
-  "curseforge_categories": [],
+  "curseforge_categories": [
+    "Armor, Tools, and Weapons"
+  ],
   "dependencies": [
     {
       "name": "Curios API",
@@ -67,6 +69,9 @@
   },
   "curseforge": {
     "project_id": 1878879,
-    "url": "https://www.curseforge.com/minecraft/mc-mods/fur-coats-for-cold-sweat"
+    "url": "https://www.curseforge.com/minecraft/mc-mods/fur-coats-for-cold-sweat",
+    "files": {
+      "0.5.1": 10516056
+    }
   }
 }

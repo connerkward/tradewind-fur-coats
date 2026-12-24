@@ -1,0 +1,86 @@
+{
+  "mod": "fur-coats-mod",
+  "features": [
+    {
+      "id": "coat-body-slot",
+      "name": "Wear a fur coat in the Curios body slot over your armour, keeping every armour point",
+      "stage": "agent-tested",
+      "evidence": "docs/experiments/2026-12-14-mm121-fur-coat.md: test-server boot, fakeplayer put the coat in Curios body slot (server only; render not seen on a client)",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "coat-render",
+      "name": "The coat shows on your character over armour",
+      "stage": "built",
+      "evidence": "",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "cold-sweat-insulation",
+      "name": "With Cold Sweat, each coat insulates against the cold",
+      "stage": "built",
+      "evidence": "",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "many-animal-garments",
+      "name": "Coats, vests, cloaks and pelts in many animal looks (fox, polar bear, panda, camel, hoglin and more)",
+      "stage": "built",
+      "evidence": "",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "craft-from-pelts",
+      "name": "Craft each garment from pelts, wool and leather",
+      "stage": "agent-tested",
+      "evidence": "docs/experiments/2026-12-14-mm121-fur-coat.md: fakeplayer craft of the goat coat on a test server (other garments not run)",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "pelt-drops",
+      "name": "Furred animals sometimes drop a pelt when killed",
+      "stage": "built",
+      "evidence": "lootModifiersWellFormed in FurTradeTableTest checks the JSON only; no kill was run",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "villager-fur-trades",
+      "name": "Buy coats, vests and cloaks from villagers, higher tiers at higher trader levels",
+      "stage": "agent-tested",
+      "evidence": "unit tests FurTradeTableTest (every animal sold once, 18x5 pieces reachable by level, rare animals top tier, prices by level) and LowlandsTradeTableTest; table logic only, no villager trade opened in game",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "trade-currency-fallback",
+      "name": "Trade prices use Tradewind Currency when installed, otherwise emeralds",
+      "stage": "built",
+      "evidence": "MoneyMathTest covers the ratio math only",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    }
+  ],
+  "override": {
+    "by": "Conner",
+    "date": "2026-12-21",
+    "platforms": [
+      "curseforge"
+    ],
+    "note": "Conner tested it and said to ship it",
+    "source": "chat 2026-12-21, Claude Code session bcd5a6ef: \"ive tested all of these ship them\""
+  }
+}
